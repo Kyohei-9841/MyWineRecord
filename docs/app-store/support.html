@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サポート - 私のワイン記録</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #f9fafb;
+        }
+        h1 {
+            color: #10B981;
+            border-bottom: 3px solid #10B981;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #1F2937;
+            margin-top: 30px;
+            border-left: 4px solid #10B981;
+            padding-left: 15px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .hero {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #10B981 0%, #14B8A6 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .hero h1 {
+            color: white;
+            border: none;
+            margin: 0;
+        }
+        .faq-item {
+            background-color: #F9FAFB;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #10B981;
+        }
+        .faq-question {
+            font-weight: bold;
+            color: #1F2937;
+            margin-bottom: 10px;
+        }
+        .faq-answer {
+            color: #4B5563;
+        }
+        .contact-box {
+            background-color: #ECFDF5;
+            border: 2px solid #10B981;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .contact-box a {
+            color: #10B981;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        ul {
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .step {
+            background-color: #F9FAFB;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #10B981;
+        }
+        .step-number {
+            display: inline-block;
+            background-color: #10B981;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>🍷 私のワイン記録 サポート</h1>
+            <p>お困りのことがございましたら、こちらをご覧ください</p>
+        </div>
+
+        <h2>📖 使い方ガイド</h2>
+
+        <h3>ワインを記録する</h3>
+        <div class="step">
+            <span class="step-number">1</span>
+            ホーム画面右下の「+」ボタンをタップ
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>
+            ワイン名を入力（必須）
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>
+            その他の情報（生産者、産地、評価など）を入力
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>
+            写真を追加（オプション）
+        </div>
+        <div class="step">
+            <span class="step-number">5</span>
+            「保存」をタップ
+        </div>
+
+        <h3>ワインの詳細を見る</h3>
+        <p>ホーム画面でワインのカードをタップすると、詳細情報が表示されます。</p>
+
+        <h3>ワインを編集する</h3>
+        <div class="step">
+            <span class="step-number">1</span>
+            詳細画面を開く
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>
+            右上の編集ボタンをタップ
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>
+            情報を編集して「保存」をタップ
+        </div>
+
+        <h3>ワインを削除する</h3>
+        <div class="step">
+            <span class="step-number">1</span>
+            詳細画面を開く
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>
+            下部の「削除」ボタンをタップ
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>
+            確認ダイアログで「削除」を選択
+        </div>
+
+        <h2>❓ よくある質問（FAQ）</h2>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: データはクラウドに保存されますか？</div>
+            <div class="faq-answer">A: いいえ。全てのデータはお客様のデバイス内にのみ保存されます。クラウドへの自動アップロードは行いません。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: データのバックアップはできますか？</div>
+            <div class="faq-answer">A: はい。設定画面の「データをエクスポート」機能を使用して、JSONファイルとしてバックアップを作成できます。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: 機種変更時のデータ移行方法は？</div>
+            <div class="faq-answer">
+                A: 以下の手順でデータを移行できます：<br>
+                1. 旧デバイスで「データをエクスポート」を実行<br>
+                2. エクスポートしたJSONファイルを新デバイスに転送<br>
+                3. 新デバイスで「データをインポート」を実行
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: AI画像分析機能とは何ですか？</div>
+            <div class="faq-answer">
+                A: ワインボトルやラベルの写真から、ワイン名や生産者などの情報を自動的に抽出する機能です。使用するには設定画面で有効化し、OpenAI APIキーを設定する必要があります。（オプション機能）
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: OpenAI APIキーの取得方法は？</div>
+            <div class="faq-answer">
+                A: <br>
+                1. OpenAIの公式サイト（platform.openai.com）にアクセス<br>
+                2. アカウントを作成またはログイン<br>
+                3. API Keysページで新しいキーを作成<br>
+                4. 生成されたキー（sk-で始まる）をコピー<br>
+                5. アプリの設定画面で入力
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: 広告を非表示にできますか？</div>
+            <div class="faq-answer">A: 申し訳ございませんが、現在のバージョンでは広告の非表示機能はございません。アプリの運営費用を賄うため、ご理解いただけますと幸いです。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: 写真が保存されません</div>
+            <div class="faq-answer">
+                A: 以下を確認してください：<br>
+                • カメラまたはフォトライブラリへのアクセス許可を付与しているか<br>
+                • デバイスのストレージに十分な空き容量があるか<br>
+                それでも解決しない場合は、アプリを再起動してお試しください。
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: アプリが起動しません</div>
+            <div class="faq-answer">
+                A: 以下をお試しください：<br>
+                1. アプリを完全に終了して再起動<br>
+                2. デバイスを再起動<br>
+                3. アプリを最新バージョンにアップデート<br>
+                4. それでも解決しない場合は、アプリの再インストール
+            </div>
+        </div>
+
+        <h2>🔧 トラブルシューティング</h2>
+
+        <h3>データが表示されない</h3>
+        <ul>
+            <li>アプリを再起動してください</li>
+            <li>ホーム画面を下にスワイプして更新してください</li>
+            <li>それでも表示されない場合は、データが破損している可能性があります</li>
+        </ul>
+
+        <h3>統計が正しく表示されない</h3>
+        <ul>
+            <li>統計タブを開き直してください</li>
+            <li>ワインデータが正しく入力されているか確認してください</li>
+            <li>アプリを再起動してください</li>
+        </ul>
+
+        <h3>カメラが起動しない</h3>
+        <ul>
+            <li>設定アプリでカメラへのアクセス許可を確認してください</li>
+            <li>他のアプリがカメラを使用していないか確認してください</li>
+            <li>デバイスを再起動してください</li>
+        </ul>
+
+        <h2>💡 ヒントとコツ</h2>
+
+        <ul>
+            <li><strong>写真撮影のコツ:</strong> ワインラベルが明るく、ピントが合った状態で撮影すると、AI分析の精度が向上します</li>
+            <li><strong>評価の活用:</strong> 星評価を記録することで、後から高評価のワインを簡単に見つけられます</li>
+            <li><strong>メモの活用:</strong> 味わいの感想やペアリング情報をメモしておくと、次回の参考になります</li>
+            <li><strong>定期的なバックアップ:</strong> 大切なデータを守るため、定期的にデータをエクスポートしてバックアップを作成することをお勧めします</li>
+        </ul>
+
+        <h2>📧 お問い合わせ</h2>
+
+        <div class="contact-box">
+            <p>上記で解決しない問題やご要望がございましたら、こちらからお問い合わせください</p>
+            <a href="mailto:ibanyohei@gmail.com">ibanyohei@gmail.com</a>
+            <p style="margin-top: 15px; font-size: 0.9em; color: #6B7280;">
+                ※お問い合わせの際は、以下の情報をお知らせいただけるとスムーズです：<br>
+                • 使用しているデバイス（例: iPhone 14 Pro）<br>
+                • iOSのバージョン<br>
+                • アプリのバージョン<br>
+                • 問題の詳細
+            </p>
+        </div>
+
+        <h2>🔗 関連リンク</h2>
+        <ul>
+            <li><a href="privacy-policy.html">プライバシーポリシー</a></li>
+            <li><a href="https://openai.com/api/" target="_blank">OpenAI API（外部リンク）</a></li>
+        </ul>
+
+        <hr style="margin: 30px 0; border: none; border-top: 1px solid #E5E7EB;">
+
+        <p style="text-align: center; color: #6B7280; font-size: 0.9em;">
+            © 2025 私のワイン記録<br>
+            バージョン 1.0.0
+        </p>
+    </div>
+</body>
+</html>

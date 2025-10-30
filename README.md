@@ -2,9 +2,6 @@
 
 個人用のワイン記録モバイルアプリケーション。
 
-<p align="center">
-  <img src="./docs/app-store/icon.png" width="200" alt="私のワイン記録 アイコン">
-</p>
 
 ## 概要
 

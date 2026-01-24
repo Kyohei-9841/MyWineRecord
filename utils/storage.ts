@@ -96,3 +96,38 @@ export async function getWineById(id: string): Promise<Wine | null> {
     throw new Error('ワインデータの取得に失敗しました');
   }
 }
+
+/**
+ * 全てのワインデータを削除する（スクリーンショット撮影用）
+ */
+export async function clearAllWines(): Promise<void> {
+  try {
+    await AsyncStorage.removeItem(STORAGE_KEY);
+  } catch (error) {
+    console.error('ワインデータの削除に失敗しました:', error);
+    throw new Error('ワインデータの削除に失敗しました');
+  }
+}
+
+/**
+ * loadWines関数（getAllWinesのエイリアス）
+ */
+export const loadWines = getAllWines;
+
+/**
+ * ワインの並び順を一括更新する
+ * @param wines 並び順が更新されたワイン配列
+ */
+export async function updateWineOrder(wines: Wine[]): Promise<void> {
+  try {
+    // 各ワインにsortOrderを設定
+    const updatedWines = wines.map((wine, index) => ({
+      ...wine,
+      sortOrder: index,
+    }));
+    await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updatedWines));
+  } catch (error) {
+    console.error('ワインの並び順の更新に失敗しました:', error);
+    throw new Error('ワインの並び順の更新に失敗しました');
+  }
+}

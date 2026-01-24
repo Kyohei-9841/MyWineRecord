@@ -22,10 +22,15 @@ export function useWines() {
       setLoading(true);
       setError(null);
       const data = await getAllWines();
-      // 飲んだ日付の降順（新しい順）でソート
-      const sortedData = data.sort(
-        (a, b) => new Date(b.drinkDate).getTime() - new Date(a.drinkDate).getTime()
-      );
+      // sortOrderがある場合はsortOrder順、なければ飲んだ日付の降順でソート
+      const sortedData = data.sort((a, b) => {
+        // sortOrderが設定されている場合はそれを優先
+        if (a.sortOrder !== undefined && b.sortOrder !== undefined) {
+          return a.sortOrder - b.sortOrder;
+        }
+        // sortOrderがない場合は飲んだ日付の降順
+        return new Date(b.drinkDate).getTime() - new Date(a.drinkDate).getTime();
+      });
       setWines(sortedData);
     } catch (err) {
       console.error('ワインデータの読み込みに失敗しました:', err);

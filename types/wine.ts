@@ -32,6 +32,8 @@ export interface Wine {
   createdAt: string;
   /** 更新日時 (ISO 8601形式) */
   updatedAt: string;
+  /** 並び順（小さいほど先頭） */
+  sortOrder?: number;
 }
 
 /**

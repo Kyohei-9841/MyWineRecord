@@ -4,6 +4,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated, Dimensions } from 'react-native';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Colors } from '@/constants/theme';
@@ -79,7 +80,7 @@ export function SplashScreen({ onAnimationEnd }: SplashScreenProps) {
           },
         ]}
       >
-        {/* ワイングラスアイコン */}
+        {/* アプリアイコン */}
         <Animated.View
           style={[
             styles.iconContainer,
@@ -88,14 +89,13 @@ export function SplashScreen({ onAnimationEnd }: SplashScreenProps) {
             },
           ]}
         >
-          <LinearGradient
-            colors={[colors.tint, colors.tintSecondary]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.iconBackground}
-          >
-            <Text style={styles.icon}>🍷</Text>
-          </LinearGradient>
+          <View style={styles.iconBackground}>
+            <Image
+              source={require('@/assets/images/icon.png')}
+              style={styles.iconImage}
+              contentFit="contain"
+            />
+          </View>
         </Animated.View>
 
         {/* アプリ名 */}
@@ -212,9 +212,11 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.3,
     shadowRadius: 30,
     elevation: 20,
+    overflow: 'hidden',
   },
-  icon: {
-    fontSize: 80,
+  iconImage: {
+    width: 140,
+    height: 140,
   },
   textContainer: {
     alignItems: 'center',

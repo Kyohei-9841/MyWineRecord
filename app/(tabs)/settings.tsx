@@ -2,38 +2,27 @@
  * 設定画面
  */
 
-import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  Pressable,
-  Alert,
-  Switch,
-  Linking,
-  TextInput,
-  Modal,
-} from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import * as FileSystem from 'expo-file-system/legacy';
-import * as Sharing from 'expo-sharing';
-import * as DocumentPicker from 'expo-document-picker';
-import { useWines } from '@/hooks/use-wines';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-import { Colors } from '@/constants/theme';
+import { AdBanner } from '@/components/ad-banner';
 import { IconSymbol } from '@/components/ui/icon-symbol';
+import { Colors } from '@/constants/theme';
+import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useWines } from '@/hooks/use-wines';
 import { getAllWines, saveWine } from '@/utils/storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Wine } from '@/types/wine';
+import * as DocumentPicker from 'expo-document-picker';
+import * as FileSystem from 'expo-file-system/legacy';
+import { LinearGradient } from 'expo-linear-gradient';
+import * as Sharing from 'expo-sharing';
+import React, { useState } from 'react';
 import {
-  saveOpenAIApiKey,
-  getOpenAIApiKey,
-  deleteOpenAIApiKey,
-  hasOpenAIApiKey,
-} from '@/utils/openai-config';
-import { isAIEnabled, setAIEnabled } from '@/utils/ai-settings';
-import { AdBanner } from '@/components/ad-banner';
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  View
+} from 'react-native';
 
 export default function SettingsScreen() {
   const { wines, loadWines } = useWines();
@@ -41,46 +30,6 @@ export default function SettingsScreen() {
   const colors = Colors[colorScheme ?? 'light'];
   const [isExporting, setIsExporting] = useState(false);
   const [isImporting, setIsImporting] = useState(false);
-  const [hasApiKey, setHasApiKey] = useState(false);
-  const [showApiKeyModal, setShowApiKeyModal] = useState(false);
-  const [apiKeyInput, setApiKeyInput] = useState('');
-  const [aiEnabled, setAiEnabled] = useState(false);
-
-  // APIキーの有無とAI機能の有効/無効を確認
-  useEffect(() => {
-    checkApiKey();
-    checkAIEnabled();
-  }, []);
-
-  const checkApiKey = async () => {
-    const exists = await hasOpenAIApiKey();
-    setHasApiKey(exists);
-  };
-
-  const checkAIEnabled = async () => {
-    const enabled = await isAIEnabled();
-    setAiEnabled(enabled);
-  };
-
-  // AI機能のON/OFF切り替え
-  const handleToggleAI = async (value: boolean) => {
-    try {
-      await setAIEnabled(value);
-      setAiEnabled(value);
-      if (value && !hasApiKey) {
-        Alert.alert(
-          'APIキーが未設定',
-          'AI機能を使用するには、OpenAI APIキーの設定が必要です。今すぐ設定しますか？',
-          [
-            { text: 'あとで', style: 'cancel' },
-            { text: '設定する', onPress: handleConfigureApiKey },
-          ]
-        );
-      }
-    } catch (error) {
-      Alert.alert('エラー', 'AI機能の設定に失敗しました');
-    }
-  };
 
   // データエクスポート
   const handleExportData = async () => {
@@ -205,59 +154,6 @@ export default function SettingsScreen() {
     );
   };
 
-  // OpenAI APIキー設定
-  const handleConfigureApiKey = async () => {
-    const currentKey = await getOpenAIApiKey();
-    if (currentKey) {
-      setApiKeyInput(currentKey);
-    }
-    setShowApiKeyModal(true);
-  };
-
-  const handleSaveApiKey = async () => {
-    if (!apiKeyInput.trim()) {
-      Alert.alert('エラー', 'APIキーを入力してください');
-      return;
-    }
-
-    if (!apiKeyInput.startsWith('sk-')) {
-      Alert.alert('警告', 'OpenAI APIキーは通常"sk-"で始まります。このキーで正しいですか？', [
-        { text: 'キャンセル', style: 'cancel' },
-        {
-          text: '保存',
-          onPress: async () => {
-            await saveOpenAIApiKey(apiKeyInput.trim());
-            await checkApiKey();
-            setShowApiKeyModal(false);
-            setApiKeyInput('');
-            Alert.alert('成功', 'OpenAI APIキーを保存しました');
-          },
-        },
-      ]);
-    } else {
-      await saveOpenAIApiKey(apiKeyInput.trim());
-      await checkApiKey();
-      setShowApiKeyModal(false);
-      setApiKeyInput('');
-      Alert.alert('成功', 'OpenAI APIキーを保存しました');
-    }
-  };
-
-  const handleDeleteApiKey = () => {
-    Alert.alert('APIキー削除', 'OpenAI APIキーを削除しますか？', [
-      { text: 'キャンセル', style: 'cancel' },
-      {
-        text: '削除',
-        style: 'destructive',
-        onPress: async () => {
-          await deleteOpenAIApiKey();
-          await checkApiKey();
-          Alert.alert('完了', 'APIキーを削除しました');
-        },
-      },
-    ]);
-  };
-
   // アプリについて
   const handleAbout = () => {
     Alert.alert(
@@ -268,74 +164,46 @@ export default function SettingsScreen() {
   };
 
   return (
-    <>
-      <ScrollView
-        style={[styles.container, { backgroundColor: colors.background }]}
-        contentContainerStyle={styles.content}
-      >
-        {/* AI機能セクション */}
-        <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>
-            AI機能
-          </Text>
+    <ScrollView
+      style={[styles.container, { backgroundColor: colors.background }]}
+      contentContainerStyle={styles.content}
+    >
+      {/* AI機能セクション */}
+      <View style={styles.section}>
+        <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>
+          AI機能
+        </Text>
 
-          <View style={[styles.settingItem, { backgroundColor: colors.card }]}>
-            <View style={styles.iconContainer}>
-              <IconSymbol
-                name="sparkles"
-                size={22}
-                color={colors.tint}
-              />
-            </View>
-            <View style={styles.settingContent}>
-              <Text style={[styles.settingTitle, { color: colors.text }]}>
-                AI画像分析
-              </Text>
-              <Text style={[styles.settingSubtitle, { color: colors.textSecondary }]}>
-                {aiEnabled
-                  ? '写真からワイン情報を自動抽出'
-                  : '無効（写真から自動抽出しません）'}
-              </Text>
-            </View>
-            <Switch
-              value={aiEnabled}
-              onValueChange={handleToggleAI}
-              trackColor={{ false: colors.icon, true: colors.tint }}
-              thumbColor="#FFFFFF"
+        <View style={[styles.settingItem, { backgroundColor: colors.card, opacity: 0.6 }]}>
+          <View style={styles.iconContainer}>
+            <IconSymbol
+              name="sparkles"
+              size={22}
+              color={colors.icon}
             />
           </View>
-
-          {aiEnabled && (
-            <>
-              <SettingItem
-                icon="key"
-                title="OpenAI APIキー"
-                subtitle={hasApiKey ? '設定済み（タップで変更）' : '未設定（画像分析機能を使うには設定が必要）'}
-                onPress={handleConfigureApiKey}
-                colors={colors}
-                showChevron
-              />
-
-              {hasApiKey && (
-                <SettingItem
-                  icon="trash"
-                  title="APIキーを削除"
-                  subtitle="画像分析機能が使用できなくなります"
-                  onPress={handleDeleteApiKey}
-                  colors={colors}
-                  showChevron
-                  isDanger
-                />
-              )}
-            </>
-          )}
+          <View style={styles.settingContent}>
+            <Text style={[styles.settingTitle, { color: colors.text }]}>
+              AI画像分析
+            </Text>
+            <Text style={[styles.settingSubtitle, { color: colors.textSecondary }]}>
+              準備中（今後のアップデートで提供予定）
+            </Text>
+          </View>
+          <Switch
+            value={false}
+            disabled={true}
+            trackColor={{ false: colors.icon, true: colors.tint }}
+            thumbColor="#FFFFFF"
+          />
         </View>
+      </View>
 
-        {/* データ管理セクション */}
-        <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>
-            データ管理
-          </Text>
+      {/* データ管理セクション */}
+      <View style={styles.section}>
+        <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>
+          データ管理
+        </Text>
 
         <SettingItem
           icon="square.and.arrow.up"
@@ -432,84 +300,7 @@ export default function SettingsScreen() {
 
       {/* 広告バナー */}
       <AdBanner placement="settings" />
-      </ScrollView>
-
-      {/* APIキー設定モーダル */}
-      <Modal
-        visible={showApiKeyModal}
-        animationType="slide"
-        presentationStyle="pageSheet"
-        onRequestClose={() => setShowApiKeyModal(false)}
-      >
-        <View style={[styles.modalContainer, { backgroundColor: colors.background }]}>
-          <View style={[styles.modalHeader, { borderBottomColor: colors.border }]}>
-            <Pressable onPress={() => setShowApiKeyModal(false)} style={styles.closeButton}>
-              <IconSymbol name="xmark" size={24} color={colors.text} />
-            </Pressable>
-            <Text style={[styles.modalTitle, { color: colors.text }]}>
-              OpenAI APIキー設定
-            </Text>
-            <View style={styles.placeholder} />
-          </View>
-
-          <ScrollView style={styles.modalContent} contentContainerStyle={styles.modalContentInner} keyboardShouldPersistTaps="handled">
-            <View style={[styles.infoBox, { backgroundColor: colors.tint + '10', borderColor: colors.tint + '30' }]}>
-              <IconSymbol name="info.circle" size={20} color={colors.tint} />
-              <Text style={[styles.infoText, { color: colors.text }]}>
-                OpenAI APIキーは画像からワイン情報を自動抽出する機能で使用されます。
-              </Text>
-            </View>
-
-            <Text style={[styles.modalLabel, { color: colors.textSecondary }]}>
-              APIキー
-            </Text>
-            <TextInput
-              style={[
-                styles.apiKeyInput,
-                { color: colors.text, backgroundColor: colors.card, borderColor: colors.border },
-              ]}
-              value={apiKeyInput}
-              onChangeText={setApiKeyInput}
-              placeholder="sk-..."
-              placeholderTextColor={colors.icon}
-              autoCapitalize="none"
-              autoCorrect={false}
-              secureTextEntry
-              returnKeyType="done"
-            />
-
-            <Pressable onPress={handleSaveApiKey}>
-              <LinearGradient
-                colors={[colors.tint, colors.tintSecondary]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={styles.saveButton}
-              >
-                <Text style={styles.saveButtonText}>保存</Text>
-              </LinearGradient>
-            </Pressable>
-
-            <Text style={[styles.modalLabel, { color: colors.textSecondary, marginTop: 32 }]}>
-              APIキーの取得方法
-            </Text>
-            <View style={[styles.stepCard, { backgroundColor: colors.card }]}>
-              <Text style={[styles.stepText, { color: colors.text }]}>
-                1. OpenAIのウェブサイト（platform.openai.com）にアクセス
-              </Text>
-              <Text style={[styles.stepText, { color: colors.text }]}>
-                2. アカウントを作成またはログイン
-              </Text>
-              <Text style={[styles.stepText, { color: colors.text }]}>
-                3. API Keysページで新しいキーを作成
-              </Text>
-              <Text style={[styles.stepText, { color: colors.text }]}>
-                4. 生成されたキー（sk-で始まる）をコピー
-              </Text>
-            </View>
-          </ScrollView>
-        </View>
-      </Modal>
-    </>
+    </ScrollView>
   );
 }
 
@@ -702,97 +493,5 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     marginTop: 8,
-  },
-  modalContainer: {
-    flex: 1,
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 16,
-    borderBottomWidth: 1,
-  },
-  closeButton: {
-    width: 44,
-    height: 44,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  modalTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    letterSpacing: 0.3,
-  },
-  placeholder: {
-    width: 40,
-  },
-  modalContent: {
-    flex: 1,
-  },
-  modalContentInner: {
-    padding: 20,
-  },
-  infoBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    padding: 16,
-    borderRadius: 12,
-    borderWidth: 1,
-    marginBottom: 24,
-  },
-  infoText: {
-    flex: 1,
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  modalLabel: {
-    fontSize: 12,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 1.2,
-    marginBottom: 12,
-    marginTop: 8,
-  },
-  stepCard: {
-    padding: 20,
-    borderRadius: 16,
-    gap: 12,
-    marginBottom: 24,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 2,
-  },
-  stepText: {
-    fontSize: 14,
-    lineHeight: 22,
-  },
-  apiKeyInput: {
-    borderWidth: 1.5,
-    borderRadius: 12,
-    padding: 16,
-    fontSize: 16,
-    marginBottom: 24,
-    fontFamily: 'monospace',
-  },
-  saveButton: {
-    padding: 18,
-    borderRadius: 12,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 4,
-  },
-  saveButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '700',
-    letterSpacing: 0.3,
   },
 });

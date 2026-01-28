@@ -30,7 +30,6 @@ import { formatDateToJapanese, getCurrentISOString } from '@/utils/date';
 import { takePicture, pickImage } from '@/utils/image-picker';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { analyzeWineImage } from '@/utils/wine-analyzer';
-import { isAIEnabled } from '@/utils/ai-settings';
 
 interface WineFormProps {
   /** 初期値（編集モードの場合） */
@@ -137,21 +136,18 @@ export function WineForm({
             const uri = await takePicture();
             if (uri) {
               setPhotoUri(uri);
-              // AI機能が有効な場合のみ分析ダイアログを表示
-              const aiEnabled = await isAIEnabled();
-              if (aiEnabled) {
-                Alert.alert(
-                  'AI分析',
-                  'この画像からワイン情報を自動抽出しますか？',
-                  [
-                    { text: 'スキップ', style: 'cancel' },
-                    {
-                      text: '分析する',
-                      onPress: () => handleAnalyzeImage(uri),
-                    },
-                  ]
-                );
-              }
+              // AI分析ダイアログを表示
+              Alert.alert(
+                'AI分析',
+                'この画像からワイン情報を自動抽出しますか？',
+                [
+                  { text: 'スキップ', style: 'cancel' },
+                  {
+                    text: '分析する',
+                    onPress: () => handleAnalyzeImage(uri),
+                  },
+                ]
+              );
             }
           },
         },
@@ -161,21 +157,18 @@ export function WineForm({
             const uri = await pickImage();
             if (uri) {
               setPhotoUri(uri);
-              // AI機能が有効な場合のみ分析ダイアログを表示
-              const aiEnabled = await isAIEnabled();
-              if (aiEnabled) {
-                Alert.alert(
-                  'AI分析',
-                  'この画像からワイン情報を自動抽出しますか？',
-                  [
-                    { text: 'スキップ', style: 'cancel' },
-                    {
-                      text: '分析する',
-                      onPress: () => handleAnalyzeImage(uri),
-                    },
-                  ]
-                );
-              }
+              // AI分析ダイアログを表示
+              Alert.alert(
+                'AI分析',
+                'この画像からワイン情報を自動抽出しますか？',
+                [
+                  { text: 'スキップ', style: 'cancel' },
+                  {
+                    text: '分析する',
+                    onPress: () => handleAnalyzeImage(uri),
+                  },
+                ]
+              );
             }
           },
         },

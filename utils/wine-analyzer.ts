@@ -1,9 +1,10 @@
 /**
- * OpenAI Vision APIを使ってワイン画像から情報を抽出
+ * Cloudflare Worker経由でワイン画像から情報を抽出
  */
 
 import * as FileSystem from 'expo-file-system/legacy';
-import { getOpenAIApiKey } from './openai-config';
+
+const API_URL = 'https://wine-analyzer-api.ibanyohei.workers.dev';
 
 export interface WineAnalysisResult {
   name?: string;
@@ -32,110 +33,50 @@ async function imageToBase64(uri: string): Promise<string> {
 }
 
 /**
- * OpenAI Vision APIでワイン画像を分析
+ * ワイン画像を分析
  */
 export async function analyzeWineImage(imageUri: string): Promise<WineAnalysisResult> {
   try {
-    const apiKey = await getOpenAIApiKey();
-
-    if (!apiKey) {
-      return {
-        confidence: 'low',
-        error: 'OpenAI APIキーが設定されていません。設定画面から設定してください。',
-      };
-    }
-
     // 画像をBase64に変換
-    const base64Image = await imageToBase64(imageUri);
+    const imageBase64 = await imageToBase64(imageUri);
 
-    // OpenAI Vision APIリクエスト
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    // Cloudflare Worker APIを呼び出し
+    const response = await fetch(API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
       },
-      body: JSON.stringify({
-        model: 'gpt-4o',
-        messages: [
-          {
-            role: 'user',
-            content: [
-              {
-                type: 'text',
-                text: `この画像はワインのボトルまたはラベルです。以下の情報を可能な限り正確に抽出してください。
-
-情報が不明な場合は"不明"と記載してください。
-
-以下のJSON形式で回答してください：
-{
-  "name": "ワインの名前",
-  "producer": "生産者名",
-  "country": "生産国",
-  "region": "産地",
-  "vintage": ヴィンテージ年（数字のみ、不明な場合はnull）,
-  "grapeVariety": "ブドウ品種",
-  "confidence": "high/medium/low（情報の信頼度）"
-}`,
-              },
-              {
-                type: 'image_url',
-                image_url: {
-                  url: `data:image/jpeg;base64,${base64Image}`,
-                },
-              },
-            ],
-          },
-        ],
-        max_tokens: 500,
-      }),
+      body: JSON.stringify({ imageBase64 }),
     });
 
     if (!response.ok) {
       const errorData = await response.json();
-      console.error('OpenAI API Error:', errorData);
-
-      if (response.status === 401) {
-        return {
-          confidence: 'low',
-          error: 'APIキーが無効です。設定画面で正しいキーを設定してください。',
-        };
-      }
+      console.error('API Error:', errorData);
 
       return {
         confidence: 'low',
-        error: `API エラー: ${errorData.error?.message || '不明なエラー'}`,
+        error: errorData.error || 'API エラーが発生しました',
       };
     }
 
-    const data = await response.json();
-    const content = data.choices[0]?.message?.content;
+    const result = await response.json();
 
-    if (!content) {
+    // エラーレスポンスの場合
+    if (result.error) {
       return {
         confidence: 'low',
-        error: 'ワイン情報を抽出できませんでした',
+        error: result.error,
       };
     }
 
-    // JSONを抽出（マークダウンのコードブロックを除去）
-    let jsonString = content.trim();
-    if (jsonString.startsWith('```json')) {
-      jsonString = jsonString.replace(/^```json\n/, '').replace(/\n```$/, '');
-    } else if (jsonString.startsWith('```')) {
-      jsonString = jsonString.replace(/^```\n/, '').replace(/\n```$/, '');
-    }
-
-    const result = JSON.parse(jsonString);
-
-    // "不明"を除外して返す
+    // 成功時
     return {
-      name: result.name !== '不明' ? result.name : undefined,
-      producer: result.producer !== '不明' ? result.producer : undefined,
-      country: result.country !== '不明' ? result.country : undefined,
-      region: result.region !== '不明' ? result.region : undefined,
-      vintage: result.vintage && result.vintage !== '不明' ? result.vintage : undefined,
-      grapeVariety: result.grapeVariety !== '不明' ? result.grapeVariety : undefined,
+      name: result.name || undefined,
+      producer: result.producer || undefined,
+      country: result.country || undefined,
+      region: result.region || undefined,
+      vintage: result.vintage || undefined,
+      grapeVariety: result.grapeVariety || undefined,
       confidence: result.confidence || 'medium',
     };
   } catch (error) {

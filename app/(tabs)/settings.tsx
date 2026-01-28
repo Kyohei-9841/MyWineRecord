@@ -19,7 +19,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Switch,
   Text,
   View
 } from 'react-native';
@@ -174,12 +173,12 @@ export default function SettingsScreen() {
           AI機能
         </Text>
 
-        <View style={[styles.settingItem, { backgroundColor: colors.card, opacity: 0.6 }]}>
-          <View style={styles.iconContainer}>
+        <View style={[styles.settingItem, { backgroundColor: colors.card }]}>
+          <View style={[styles.iconContainer, { backgroundColor: colors.tint + '20' }]}>
             <IconSymbol
               name="sparkles"
               size={22}
-              color={colors.icon}
+              color={colors.tint}
             />
           </View>
           <View style={styles.settingContent}>
@@ -187,15 +186,12 @@ export default function SettingsScreen() {
               AI画像分析
             </Text>
             <Text style={[styles.settingSubtitle, { color: colors.textSecondary }]}>
-              準備中（今後のアップデートで提供予定）
+              写真からワイン情報を自動抽出
             </Text>
           </View>
-          <Switch
-            value={false}
-            disabled={true}
-            trackColor={{ false: colors.icon, true: colors.tint }}
-            thumbColor="#FFFFFF"
-          />
+          <View style={[styles.enabledBadge, { backgroundColor: colors.tint + '20' }]}>
+            <Text style={[styles.enabledText, { color: colors.tint }]}>有効</Text>
+          </View>
         </View>
       </View>
 
@@ -493,5 +489,14 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     marginTop: 8,
+  },
+  enabledBadge: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 12,
+  },
+  enabledText: {
+    fontSize: 12,
+    fontWeight: '700',
   },
 });

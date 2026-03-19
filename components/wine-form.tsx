@@ -63,6 +63,9 @@ export function WineForm({
   );
   const [rating, setRating] = useState(initialValues?.rating ?? 3);
   const [notes, setNotes] = useState(initialValues?.notes ?? '');
+  const [description, setDescription] = useState(initialValues?.description ?? '');
+  const [aromaProfile, setAromaProfile] = useState(initialValues?.aromaProfile ?? '');
+  const [foodPairing, setFoodPairing] = useState(initialValues?.foodPairing ?? '');
   const [photoUri, setPhotoUri] = useState(initialValues?.photoUri ?? '');
 
   // 日付ピッカー表示状態
@@ -90,6 +93,9 @@ export function WineForm({
       if (result.region) fields.push(`産地: ${result.region}`);
       if (result.vintage) fields.push(`ヴィンテージ: ${result.vintage}年`);
       if (result.grapeVariety) fields.push(`ブドウ品種: ${result.grapeVariety}`);
+      if (result.aromaProfile) fields.push(`香り・味わい: ${result.aromaProfile}`);
+      if (result.foodPairing) fields.push(`合う料理: ${result.foodPairing}`);
+      if (result.description) fields.push(`説明: ${result.description}`);
 
       if (fields.length === 0) {
         Alert.alert('情報なし', 'ワイン情報を抽出できませんでした。手動で入力してください。');
@@ -113,6 +119,9 @@ export function WineForm({
               if (result.region) setRegion(result.region);
               if (result.vintage) setVintage(result.vintage);
               if (result.grapeVariety) setGrapeVariety(result.grapeVariety);
+              if (result.aromaProfile) setAromaProfile(result.aromaProfile);
+              if (result.foodPairing) setFoodPairing(result.foodPairing);
+              if (result.description) setDescription(result.description);
             },
           },
         ]
@@ -212,6 +221,9 @@ export function WineForm({
       drinkDate: drinkDate.toISOString(),
       rating,
       notes: notes.trim() || undefined,
+      description: description.trim() || undefined,
+      aromaProfile: aromaProfile.trim() || undefined,
+      foodPairing: foodPairing.trim() || undefined,
       photoUri: photoUri || undefined,
     };
 
@@ -385,6 +397,63 @@ export function WineForm({
           <StarRatingInput rating={rating} onRatingChange={setRating} />
         </View>
 
+        {/* 概要 */}
+        <View style={styles.fieldContainer}>
+          <Text style={[styles.label, { color: colors.text }]}>概要</Text>
+          <TextInput
+            style={[
+              styles.input,
+              styles.textArea,
+              { color: colors.text, backgroundColor: colors.card, borderColor: colors.border },
+            ]}
+            value={description}
+            onChangeText={setDescription}
+            placeholder="このワインの詳細な説明（AIが自動入力します）"
+            placeholderTextColor={colors.icon}
+            multiline
+            numberOfLines={6}
+            textAlignVertical="top"
+          />
+        </View>
+
+        {/* 香り・味わい・特徴 */}
+        <View style={styles.fieldContainer}>
+          <Text style={[styles.label, { color: colors.text }]}>香り・味わい・特徴</Text>
+          <TextInput
+            style={[
+              styles.input,
+              styles.textArea,
+              { color: colors.text, backgroundColor: colors.card, borderColor: colors.border },
+            ]}
+            value={aromaProfile}
+            onChangeText={setAromaProfile}
+            placeholder="例: カシスやブラックチェリーの豊かな香り、滑らかなタンニン"
+            placeholderTextColor={colors.icon}
+            multiline
+            numberOfLines={4}
+            textAlignVertical="top"
+          />
+        </View>
+
+        {/* 合う料理 */}
+        <View style={styles.fieldContainer}>
+          <Text style={[styles.label, { color: colors.text }]}>合う料理</Text>
+          <TextInput
+            style={[
+              styles.input,
+              styles.textArea,
+              { color: colors.text, backgroundColor: colors.card, borderColor: colors.border },
+            ]}
+            value={foodPairing}
+            onChangeText={setFoodPairing}
+            placeholder="例: 牛フィレのグリル、ラムチョップ、熟成チーズ"
+            placeholderTextColor={colors.icon}
+            multiline
+            numberOfLines={3}
+            textAlignVertical="top"
+          />
+        </View>
+
         {/* メモ */}
         <View style={styles.fieldContainer}>
           <Text style={[styles.label, { color: colors.text }]}>メモ</Text>
@@ -396,7 +465,7 @@ export function WineForm({
             ]}
             value={notes}
             onChangeText={setNotes}
-            placeholder="味わいや感想を記録"
+            placeholder="自由にメモを記録"
             placeholderTextColor={colors.icon}
             multiline
             numberOfLines={4}

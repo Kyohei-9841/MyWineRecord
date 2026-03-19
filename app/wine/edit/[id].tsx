@@ -74,6 +74,9 @@ export default function EditWineScreen() {
     drinkDate: wine.drinkDate,
     rating: wine.rating,
     notes: wine.notes,
+    description: wine.description,
+    aromaProfile: wine.aromaProfile,
+    foodPairing: wine.foodPairing,
     photoUri: wine.photoUri,
   };
 

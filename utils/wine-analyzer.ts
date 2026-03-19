@@ -13,6 +13,9 @@ export interface WineAnalysisResult {
   region?: string;
   vintage?: number;
   grapeVariety?: string;
+  aromaProfile?: string;
+  foodPairing?: string;
+  description?: string;
   confidence: 'high' | 'medium' | 'low';
   error?: string;
 }
@@ -69,6 +72,13 @@ export async function analyzeWineImage(imageUri: string): Promise<WineAnalysisRe
       };
     }
 
+    // 句読点で改行を入れる関数
+    const formatWithLineBreaks = (text: string | undefined): string | undefined => {
+      if (!text) return undefined;
+      // 句読点（。）の後に改行を追加（ただし、すでに改行がある場合は追加しない）
+      return text.replace(/。(?!\n)/g, '。\n').trim();
+    };
+
     // 成功時
     return {
       name: result.name || undefined,
@@ -77,6 +87,9 @@ export async function analyzeWineImage(imageUri: string): Promise<WineAnalysisRe
       region: result.region || undefined,
       vintage: result.vintage || undefined,
       grapeVariety: result.grapeVariety || undefined,
+      aromaProfile: formatWithLineBreaks(result.aromaProfile),
+      foodPairing: formatWithLineBreaks(result.foodPairing),
+      description: formatWithLineBreaks(result.description),
       confidence: result.confidence || 'medium',
     };
   } catch (error) {

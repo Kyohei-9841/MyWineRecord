@@ -24,8 +24,14 @@ export interface Wine {
   drinkDate: string;
   /** 評価 (1-5) */
   rating: number;
-  /** メモ */
+  /** メモ（ユーザー自由入力） */
   notes?: string;
+  /** 概要（AIによる詳細な説明） */
+  description?: string;
+  /** 香り・味わい・特徴（AI分析または手動入力） */
+  aromaProfile?: string;
+  /** 合う料理（AI分析または手動入力） */
+  foodPairing?: string;
   /** 写真のローカルURI */
   photoUri?: string;
   /** 作成日時 (ISO 8601形式) */

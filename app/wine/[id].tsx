@@ -162,6 +162,15 @@ export default function WineDetailScreen() {
             value={formatDateToJapanese(wine.drinkDate)}
             colors={colors}
           />
+          {wine.description && (
+            <DetailRow label="概要" value={wine.description} colors={colors} isMultiline />
+          )}
+          {wine.aromaProfile && (
+            <DetailRow label="香り・味わい・特徴" value={wine.aromaProfile} colors={colors} isMultiline />
+          )}
+          {wine.foodPairing && (
+            <DetailRow label="合う料理" value={wine.foodPairing} colors={colors} isMultiline />
+          )}
           {wine.notes && <DetailRow label="メモ" value={wine.notes} colors={colors} isMultiline />}
         </View>
 

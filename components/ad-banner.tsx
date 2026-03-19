@@ -80,7 +80,7 @@ export function AdBanner({ placement = 'default' }: AdBannerProps) {
           onAdLoaded={() => {
             console.log(`AdMob: Banner ad loaded (${placement})`);
           }}
-          onAdFailedToLoad={(error) => {
+          onAdFailedToLoad={(error: any) => {
             console.error(`AdMob: Banner ad failed to load (${placement}):`, error);
           }}
         />

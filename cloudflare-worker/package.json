@@ -1,0 +1,22 @@
+{
+  "name": "wine-analyzer-api",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker for wine image analysis using OpenAI Vision API",
+  "main": "src/index.js",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "tail": "wrangler tail"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "openai",
+    "wine",
+    "image-analysis"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}

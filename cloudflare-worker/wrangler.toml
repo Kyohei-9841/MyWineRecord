@@ -1,0 +1,12 @@
+name = "wine-analyzer-api"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+# Workers のルート設定
+# https://wine-analyzer-api.ibanyohei.workers.dev でアクセス可能
+
+[vars]
+# 環境変数（公開しても安全なもの）
+
+# シークレット（APIキーなど）は以下のコマンドで設定:
+# wrangler secret put OPENAI_API_KEY
